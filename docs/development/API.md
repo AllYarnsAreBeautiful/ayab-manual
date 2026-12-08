@@ -129,6 +129,8 @@ bytes are required by the SLIP protocol are not included in the message length.
 |          |              |      |        |     0 = KH-910 or KH-950                                     |
 |          |              |      |        |     1 = KH-930, KH-940, or KH-965                            |
 |          |              |      |        |     2 = KH-270                                               |
+|          |              |      |        |     3 = SK500                                                |
+|          |              |      |        |     4 = all other SK                                         |
 |          |              |      |        | 0xbb = CRC8 checksum                                         |
 | device   | **cnfInit**  | 0xC5 | 2      | *0xaa*                                                       |
 |          |              |      |        | 0xaa = success (0 = success, other values = error)           |
