@@ -23,6 +23,7 @@ Apart from a number of bug fixes, the following are the main changes in AYAB 1.0
 - You can now load patterns from **DesignAKnit** files in the `.pat` and `.stp` formats. Note that only the image content is loaded, no shaping or other instructions.
 - Two new **Image Actions** have been added: **Stretch** and **Reflect**.
 - In multicolor (double-bed Jacquard) modes, the colors are now ordered by **frequency** (number of pixels) instead of lightness.
+- The AYAB executable now accepts a pattern file name as command line parameter: Typing `ayab my_favorite_pattern.png` on a cmd/bash/terminal prompt will start AYAB with your favorite pattern already pre-loaded. On Windows, you can now use 'Open with...' and select AYAB. `ayab --help` lists available cli parameters.
 
 ## System and packaging
 - AYAB now requires **Windows 10 or newer**, **macOS 11 or newer**, or **Ubuntu Linux 22.04 or equivalent/newer**.
