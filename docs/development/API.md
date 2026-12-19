@@ -84,8 +84,10 @@ bytes are required by the SLIP protocol are not included in the message length.
 | Source   | Name         | ID   | Length | Parameters                                                   |
 |----------|--------------|------|--------|--------------------------------------------------------------|
 | host     | **reqStart** | 0x01 | 5      | *0xaa 0xbb 0xcc 0xdd*                                        |
-|          |              |      |        | 0xaa = start needle (Range: 0-198)                           |
-|          |              |      |        | 0xbb = stop needle (Range: 0-199)                            |
+|          |              |      |        | 0xaa = start needle (Range: 0 to needles - 2)                |
+|          |              |      |        | 0xbb = stop needle (Range: 1 to needles - 1)                 |
+|          |              |      |        |   needles = needle count of the machine type,                |
+|          |              |      |        |   see reqInit (110 to 250)                                   |
 |          |              |      |        | 0xcc = flags (bit 0: continuous reporting)                   |
 |          |              |      |        |              (bit 1: hardware beep on/off)                   |
 |          |              |      |        | 0xdd = CRC8 checksum                                         |
@@ -93,11 +95,17 @@ bytes are required by the SLIP protocol are not included in the message length.
 |          |              |      |        | 0xaa = success (0 = success, other values = error)           |
 | device   | **reqLine**  | 0x82 | 2      | *0xaa*                                                       |
 |          |              |      |        | 0xaa = line number (Range: 0 - 255)                          |
-| host     | **cnfLine**  | 0x42 | 25/30  | *0xaa 0xbb 0xcc 0xdd[] 0xee*                                 |
+| host     | **cnfLine**  | 0x42 | var    | *0xaa 0xbb 0xcc 0xdd[] 0xee*                                 |
 |          |              |      |        | 0xaa = line number (Range: 0 - 255)                          |
 |          |              |      |        | 0xbb = flags (bit 0: lastLine)                               |
 |          |              |      |        | 0xcc = color information                                     |
-|          |              |      |        | 0xdd[] = binary pixel data (15 or 25 bytes)                  |
+|          |              |      |        | 0xdd[] = binary pixel data, 1 bit per needle;                |
+|          |              |      |        |   ceil(needles / 8) bytes, set by the machine type:          |
+|          |              |      |        |     110 needles = 14 bytes (length 19)                       |
+|          |              |      |        |     112 needles = 14 bytes (length 19)                       |
+|          |              |      |        |     150 needles = 19 bytes (length 24)                       |
+|          |              |      |        |     200 needles = 25 bytes (length 30)                       |
+|          |              |      |        |     250 needles = 32 bytes (length 37)                       |
 |          |              |      |        | 0xee = CRC8 checksum                                         |
 | host     | **reqInfo**  | 0x03 | 1      | Request firmware API version                                 |
 | device   | **cnfInfo**  | 0xC3 | 22     | *0xaa 0xbb 0xcc 0xdd 0xee[17]*                               |
@@ -130,7 +138,11 @@ bytes are required by the SLIP protocol are not included in the message length.
 |          |              |      |        |     1 = KH-930, KH-940, or KH-965                            |
 |          |              |      |        |     2 = KH-270                                               |
 |          |              |      |        |     3 = SK500                                                |
-|          |              |      |        |     4 = all other SK                                         |
+|          |              |      |        |     4 = SK standard gauge, 200 needles (SK550, SK56x,        |
+|          |              |      |        |         SK58x, SK840)                                        |
+|          |              |      |        |     5 = SK fine gauge, 250 needles (SK570, SK830)            |
+|          |              |      |        |     6 = SK mid gauge, 150 needles (SK860)                    |
+|          |              |      |        |     7 = SK bulky, 110 needles (SK890)                        |
 |          |              |      |        | 0xbb = CRC8 checksum                                         |
 | device   | **cnfInit**  | 0xC5 | 2      | *0xaa*                                                       |
 |          |              |      |        | 0xaa = success (0 = success, other values = error)           |
